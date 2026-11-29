@@ -51,6 +51,7 @@
             environment.systemPackages = [
               codex-desktop.packages.${system}.default
               llm-agents.packages.${system}.default
+              llm-agents.packages.${system}.dsh
             ];
           })
         ];
