@@ -34,6 +34,7 @@
     awscli2
     openbao
     claude-code
+    lmstudio
 
     pince
     (writeShellScriptBin "pince-gui" ''
