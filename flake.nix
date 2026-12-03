@@ -10,12 +10,13 @@
     # Keep upstream's nixpkgs pin for compatibility and binary cache hits.
     llm-agents.url = "github:numtide/llm-agents.nix";
 
+    claude-desktop.url = "github:B-Shinchan/claude-desktop-nixos";
     codex-desktop.url = "github:ilysenko/codex-desktop-linux";
     driftwm.url = "github:malbiruk/driftwm";
     noctalia.url = "github:noctalia-dev/noctalia/v5.4.1";
   };
 
-  outputs = { self, nixpkgs, bootvine, llm-agents, codex-desktop, driftwm, noctalia, ... }:
+  outputs = { self, nixpkgs, bootvine, llm-agents, claude-desktop, codex-desktop, driftwm, noctalia, ... }:
     let
       system = "x86_64-linux";
     in {
@@ -49,6 +50,7 @@
               ];
             };
             environment.systemPackages = [
+              claude-desktop.packages.${system}.default
               codex-desktop.packages.${system}.default
               llm-agents.packages.${system}.default
               llm-agents.packages.${system}.dsh
