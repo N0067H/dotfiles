@@ -96,6 +96,7 @@
     nerd-fonts.jetbrains-mono
 
     # Shell / CLI
+    nh
     starship
     zsh
     zsh-fzf-tab
