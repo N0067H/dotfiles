@@ -10,7 +10,9 @@
     # Keep upstream's nixpkgs pin for compatibility and binary cache hits.
     llm-agents.url = "github:numtide/llm-agents.nix";
 
-    claude-desktop.url = "github:B-Shinchan/claude-desktop-nixos";
+    # Keep upstream's nixpkgs pin: the app is patched against it and the
+    # prebuilt outputs come from danielbodart.cachix.org.
+    claude-desktop.url = "github:danielbodart/claude-desktop";
     codex-desktop.url = "github:ilysenko/codex-desktop-linux";
     driftwm.url = "github:malbiruk/driftwm";
     noctalia.url = "github:noctalia-dev/noctalia/v5.4.1";
@@ -40,17 +42,24 @@
         modules = [
           ./nixos/configuration.nix
           bootvine.nixosModules.default
+          claude-desktop.nixosModules.default
           driftwm.nixosModules.default
 
           ({ pkgs, ... }: {
             nix.settings = {
-              extra-substituters = [ "https://cache.numtide.com" ];
+              extra-substituters = [
+                "https://cache.numtide.com"
+                "https://danielbodart.cachix.org"
+              ];
               extra-trusted-public-keys = [
                 "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+                "danielbodart.cachix.org-1:751qv4GxLFJCThWMEw1WL6kUqY0DpF6oqPqsLKnnEwU="
               ];
             };
+
+            programs.claude-desktop.enable = true;
+
             environment.systemPackages = [
-              claude-desktop.packages.${system}.default
               codex-desktop.packages.${system}.default
               llm-agents.packages.${system}.default
               llm-agents.packages.${system}.dsh

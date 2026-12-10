@@ -61,16 +61,16 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796052111,
-        "narHash": "sha256-rWzUQ1e/cnNFlAbx82L8IqGdCKsIqx+wlVWafnDLX50=",
-        "owner": "B-Shinchan",
-        "repo": "claude-desktop-nixos",
-        "rev": "02db38d2f097d3d275a6e629aeeb488232f1ee7e",
+        "lastModified": 1796612027,
+        "narHash": "sha256-lwJetRLlWJ4HuvtGuBZGr3CcxLSspjtlnUdgSw5PklA=",
+        "owner": "danielbodart",
+        "repo": "claude-desktop",
+        "rev": "8734f83ba3d64be61b74bda0fe00d1df883d8f72",
         "type": "github"
       },
       "original": {
-        "owner": "B-Shinchan",
-        "repo": "claude-desktop-nixos",
+        "owner": "danielbodart",
+        "repo": "claude-desktop",
         "type": "github"
       }
     },
@@ -189,16 +189,16 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1793540411,
-        "narHash": "sha256-fiPJ88izTVucjeo2EQ3jk4aWmLg03I1D4vxnX2QjEgE=",
+        "lastModified": 1796497007,
+        "narHash": "sha256-OLXAYm7X3o5DT6GcQrD/RzZ5EzR1gPrAja/KVTvVoYI=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "0bb2eedc20e4739f29e8045034f2828ad7054f8f",
+        "rev": "3c1b4aef12b6d7161428c0a4caf721a9ebc69277",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixos-unstable",
+        "ref": "nixos-26.05",
         "repo": "nixpkgs",
         "type": "github"
       }
