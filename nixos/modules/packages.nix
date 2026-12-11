@@ -12,6 +12,8 @@
     nodejs
     python3
     python3Packages.pip
+    ruff
+    ty
     pipx
     vscode
     rustup
