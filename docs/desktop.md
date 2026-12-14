@@ -71,7 +71,7 @@ vertically, with an empty workspace below the last one.
 | `Super + R` | Cycle column widths |
 | `Super + F` | Maximize column |
 | `Super + Shift + F` or `Ctrl + B` | Toggle fullscreen |
-| `Super + Space` / `O` | Toggle floating / overview |
+| `Super + O` | Toggle overview |
 | `Super + Shift + V` | Clipboard history |
 | `Super + Shift + L` / `E` | Lock / exit session |
 | `Super + Shift + P` | Display layout menu |
