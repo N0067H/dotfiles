@@ -59,6 +59,7 @@
       "cloudflare-warp"
       # nixpkgs builds Chromium for Linux only; the "chromium" cask is disabled (Gatekeeper). Crawlers need unpacked extensions.
       "ungoogled-chromium"
+      "spotify"
     ];
   };
 }

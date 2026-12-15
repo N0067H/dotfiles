@@ -285,7 +285,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "open -a '/Users/noobth/Applications/Home Manager Apps/kitty.app'"
+                                        "shell_command": "/etc/profiles/per-user/noobth/bin/kitty --single-instance --directory ~ >/dev/null 2>&1 &"
                                     }
                                 ]
                             }
