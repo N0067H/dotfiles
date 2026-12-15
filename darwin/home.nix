@@ -67,6 +67,9 @@ in
     cargo-deny
     cargo-outdated
 
+    # Agent skills scripts need Python 3.11+ (macOS ships 3.9)
+    python3
+
     # Terminal / editor / CLI
     kitty
     helix
