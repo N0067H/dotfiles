@@ -47,7 +47,10 @@
       ShowDayOfWeek = false;
     };
 
-    screencapture.type = "png";
+    screencapture = {
+      type = "png";
+      location = "/Users/noobth/Pictures/Screenshots";
+    };
 
     screensaver = {
       askForPassword = true;

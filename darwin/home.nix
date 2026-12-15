@@ -112,6 +112,22 @@ in
   ];
 
   # Start the Docker VM at login, like docker.enableOnBoot on NixOS.
+  launchd.agents.screenshot-clipboard = {
+    enable = true;
+    config = {
+      ProgramArguments = [
+        "/bin/sh"
+        "-c"
+        ''
+          latest=$(/bin/ls -t "$HOME"/Pictures/Screenshots/*.png 2>/dev/null | /usr/bin/head -1)
+          [ -n "$latest" ] || exit 0
+          /usr/bin/osascript -e "set the clipboard to (read (POSIX file \"$latest\") as «class PNGf»)"
+        ''
+      ];
+      WatchPaths = [ "${config.home.homeDirectory}/Pictures/Screenshots" ];
+    };
+  };
+
   launchd.agents.colima = {
     enable = true;
     config = {
