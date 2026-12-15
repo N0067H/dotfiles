@@ -20,6 +20,7 @@ declare -a LINKS=(
   "rofi:$HOME/.config/rofi"
   "kitty:$HOME/.config/kitty"
   "helix/config.toml:$HOME/.config/helix/config.toml"
+  "helix/languages.toml:$HOME/.config/helix/languages.toml"
   "helix/themes/ayu_mirage_bright.toml:$HOME/.config/helix/themes/ayu_mirage_bright.toml"
   "vscode/settings.json:$HOME/.config/Code/User/settings.json"
   "swaync:$HOME/.config/swaync"

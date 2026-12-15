@@ -1,0 +1,7 @@
+# Check with clippy instead of cargo check on save
+[language-server.rust-analyzer.config.check]
+command = "clippy"
+
+[[language]]
+name = "rust"
+auto-format = true

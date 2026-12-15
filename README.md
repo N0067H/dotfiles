@@ -54,6 +54,7 @@ before applying this personal configuration to another machine.
 - [Themes and wallpapers](docs/themes.md): presets, transparency, wallpaper sources.
 - [Development tools](docs/development.md): shell aliases and local Kubernetes.
 - [Services and app integration](docs/services.md): PostgreSQL, VPNs, Codex flags.
+- [macOS](docs/macos.md): nix-darwin host, shared app settings, HHKB mappings.
 
 System installation is managed by the flake and `nixos/`; editable app settings
 stay in their named root directories. `setup.sh` links them into the home

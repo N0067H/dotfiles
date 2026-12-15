@@ -50,3 +50,7 @@ k8s-ui:
 # Delete the dev cluster and all workloads/data stored in it.
 k8s-down:
     KIND_EXPERIMENTAL_PROVIDER=docker kind delete cluster --name {{cluster}}
+
+# Build the macOS system without activating it (on the Mac).
+check-darwin:
+    darwin-rebuild build --flake .

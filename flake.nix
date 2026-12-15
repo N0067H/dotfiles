@@ -16,9 +16,24 @@
     codex-desktop.url = "github:ilysenko/codex-desktop-linux";
     driftwm.url = "github:malbiruk/driftwm";
     noctalia.url = "github:noctalia-dev/noctalia/v5.4.1";
+
+    # macOS (nix-darwin + home-manager)
+    nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nix-darwin = {
+      url = "github:nix-darwin/nix-darwin/master";
+      inputs.nixpkgs.follows = "nixpkgs-darwin";
+    };
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs-darwin";
+    };
+    fenix = {
+      url = "github:nix-community/fenix";
+      inputs.nixpkgs.follows = "nixpkgs-darwin";
+    };
   };
 
-  outputs = { self, nixpkgs, bootvine, llm-agents, claude-desktop, codex-desktop, driftwm, noctalia, ... }:
+  outputs = inputs@{ self, nixpkgs, bootvine, llm-agents, claude-desktop, codex-desktop, driftwm, noctalia, nix-darwin, home-manager, ... }:
     let
       system = "x86_64-linux";
     in {
@@ -65,6 +80,24 @@
               llm-agents.packages.${system}.dsh
             ];
           })
+        ];
+      };
+
+      # Mac mini: nrs (= sudo darwin-rebuild switch --flake ~/dev/dotfiles)
+      darwinConfigurations."Seungyeopui-Macmini" = nix-darwin.lib.darwinSystem {
+        specialArgs = { inherit inputs self; };
+        modules = [
+          ./darwin/configuration.nix
+          home-manager.darwinModules.home-manager
+          {
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              backupFileExtension = "before-hm";
+              extraSpecialArgs = { inherit inputs; };
+              users.noobth = import ./darwin/home.nix;
+            };
+          }
         ];
       };
     };

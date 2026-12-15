@@ -10,3 +10,7 @@ secrets/
 .env
 .env.*
 config/local.env
+
+# macOS
+karabiner/automatic_backups/
+result
