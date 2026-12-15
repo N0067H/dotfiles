@@ -2,6 +2,12 @@
 # (화면 잠금 즉시 요구는 sysadminctl -screenLock immediate 로 따로 적용함)
 {
   system.defaults = {
+    dock = {
+      autohide = true;
+      autohide-delay = 0.0;
+      autohide-time-modifier = 0.15;
+    };
+
     NSGlobalDomain = {
       # 키 반복
       ApplePressAndHoldEnabled = false;

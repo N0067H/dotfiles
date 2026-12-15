@@ -6,9 +6,22 @@ nix-darwin and home-manager. Its inputs (`nixpkgs-darwin`, `nix-darwin`,
 
 | Location | Owns |
 | --- | --- |
-| `darwin/configuration.nix` | System packages, fonts, Homebrew casks (Karabiner-Elements, BetterDisplay) |
+| `darwin/configuration.nix` | System packages, fonts, Tailscale daemon, PostgreSQL 16, Homebrew casks (GUI only: Karabiner-Elements, BetterDisplay, Cloudflare WARP) |
 | `darwin/modules/defaults.nix` | macOS preferences: key repeat, text correction, save panels, menu bar clock, screenshots |
-| `darwin/home.nix` | User packages (Rust via fenix, kitty, helix, gh), zsh aliases, starship, config links |
+| `darwin/home.nix` | User packages (Rust via fenix, Claude Code and Codex via llm-agents, kitty, helix, gh, Docker/colima, Kubernetes and infra CLIs), colima login agent, zsh, starship, config links |
+
+CLI tools come from Nix; Homebrew is only for GUI apps that Nix cannot install
+properly (system extensions, drivers).
+
+### Containers, Kubernetes, PostgreSQL
+
+macOS cannot run the Docker daemon directly, so `colima` starts a small Linux
+VM at login and the `docker` CLI talks to it (log: `~/Library/Logs/colima.log`).
+The `just k8s-*` recipes and `kubernetes/kind.yaml` work unchanged on top of it.
+
+PostgreSQL 16 runs as a user launchd agent with its data in
+`~/.local/share/postgresql/16`. nix-darwin does not support `ensureDatabases`,
+so create the database once: `createdb -U postgres mydatabase`.
 | `karabiner/karabiner.json` | HHKB key mappings (Karabiner-Elements writes to this file too) |
 | `kitty/macos.conf` | macOS overrides for the shared `kitty.conf` (title bar, font size, opacity) |
 
@@ -33,6 +46,11 @@ sudo nix run nix-darwin -- switch --flake .#Seungyeopui-Macmini
 | `nrs` | `sudo darwin-rebuild switch --flake ~/dev/dotfiles` |
 | `nrt` | `darwin-rebuild build --flake ~/dev/dotfiles` (build only, no activation) |
 | `dots` | `cd ~/dev/dotfiles` |
+| `k` / `kctx` / `kns` | kubectl / kubectx / kubens |
+
+To add a CLI tool, put its nixpkgs name in `home.packages` in `darwin/home.nix`
+(find it with `nix search nixpkgs <name>`), then run `nrs`. A GUI app that Nix
+cannot install goes in `homebrew.casks` in `darwin/configuration.nix`.
 
 Update only the macOS inputs with
 `nix flake update nixpkgs-darwin nix-darwin home-manager fenix`.

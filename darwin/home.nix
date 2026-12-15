@@ -12,6 +12,7 @@ let
   link = path: config.lib.file.mkOutOfStoreSymlink "${dotfiles}/${path}";
 
   fenix = inputs.fenix.packages.${pkgs.stdenv.hostPlatform.system};
+  llmAgents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
 
   # helix has no per-OS config: add the macOS debugger to the shared languages.toml.
   # lldb-dap ships with Apple's developer tools and is not on PATH.
@@ -67,6 +68,13 @@ in
     cargo-deny
     cargo-outdated
 
+    # Utils
+    cmake
+    
+    # Coding agents (same source as NixOS: llm-agents.nix)
+    llmAgents.claude-code
+    llmAgents.codex
+
     # Agent skills scripts need Python 3.11+ (macOS ships 3.9)
     python3
 
@@ -74,17 +82,65 @@ in
     kitty
     helix
     gh
+
+    # Containers: Docker runs inside a colima VM on macOS (see launchd.agents.colima)
+    docker-client
+    colima
+
+    # Kubernetes (same set as nixos/modules/kubernetes.nix)
+    kubectl
+    kubernetes-helm
+    kind
+    k9s
+    kubectx # Includes kubens.
+    kustomize
+    skaffold
+    stern
+    kubeconform
+
+    # Infra (from nixos/modules/packages.nix)
+    awscli2
+    teleport
+    openbao
+    headscale
+    k6
+    qemu
+    protobuf
+
   ];
+
+  # Start the Docker VM at login, like docker.enableOnBoot on NixOS.
+  launchd.agents.colima = {
+    enable = true;
+    config = {
+      ProgramArguments = [
+        "${pkgs.colima}/bin/colima"
+        "start"
+      ];
+      EnvironmentVariables.PATH = "${pkgs.docker-client}/bin:/usr/bin:/bin:/usr/sbin:/sbin";
+      RunAtLoad = true;
+      StandardOutPath = "${config.home.homeDirectory}/Library/Logs/colima.log";
+      StandardErrorPath = "${config.home.homeDirectory}/Library/Logs/colima.log";
+    };
+  };
 
   home.sessionVariables.EDITOR = "hx";
 
   programs.zsh = {
     enable = true;
+    # Same as nixos/modules/shell.nix
+    autosuggestion.enable = true;
+    syntaxHighlighting.enable = true;
     shellAliases = {
       # macOS counterparts of the NixOS nrs / nrt aliases
       nrs = "sudo darwin-rebuild switch --flake ${dotfiles}";
       nrt = "darwin-rebuild build --flake ${dotfiles}";
       dots = "cd ${dotfiles}";
+
+      # Kubernetes (same as zsh/.zshrc)
+      k = "kubectl";
+      kctx = "kubectx";
+      kns = "kubens";
     };
   };
 
