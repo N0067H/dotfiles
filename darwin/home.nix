@@ -83,6 +83,7 @@ in
     helix
     gh
     glow
+    just
 
     # Containers: Docker runs inside a colima VM on macOS (see launchd.agents.colima)
     docker-client
