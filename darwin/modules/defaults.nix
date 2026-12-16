@@ -34,7 +34,11 @@
     };
 
     CustomUserPreferences = {
-      ".GlobalPreferences".WebKitDeveloperExtras = true;
+      ".GlobalPreferences" = {
+        WebKitDeveloperExtras = true;
+        AppleAccentColor = -1;
+        AppleHighlightColor = "0.847059 0.847059 0.862745 Graphite";
+      };
       "com.apple.AdLib".allowApplePersonalizedAdvertising = false;
       "com.apple.ImageCapture".disableHotPlug = true;
     };
