@@ -1,0 +1,51 @@
+add_newline = true
+
+format = """
+[╭─](#5C5C5C)$directory$git_branch$git_status$rust$golang$cpp$nix_shell
+[╰─](#5C5C5C)$character"""
+
+[directory]
+style = "bold #E6E6E6"
+format = "[ 󰉋 $path ]($style)"
+truncation_length = 4
+truncate_to_repo = false
+
+[git_branch]
+symbol = "󰘬 "
+style = "bold #A6A6A6"
+format = "[ $symbol$branch ]($style)"
+
+[git_status]
+style = "bold #8C8C8C"
+format = "[$all_status$ahead_behind]($style)"
+
+[character]
+success_symbol = "[❯](bold #FFFFFF)"
+error_symbol = "[❯](bold #E06C6C)"
+vimcmd_symbol = "[❮](bold #E6E6E6)"
+
+[rust]
+symbol = "󱘗 "
+style = "bold #A6A6A6"
+format = "[ $symbol$version]($style)"
+
+[golang]
+symbol = "󰟓 "
+style = "bold #E6E6E6"
+format = "[ $symbol$version]($style)"
+
+[cpp]
+symbol = " "
+style = "bold #E6E6E6"
+format = "[ $symbol$version]($style)"
+
+[nix_shell]
+symbol = "󱄅 "
+style = "bold #A6A6A6"
+format = "[ $symbol$name]($style)"
+
+[cmd_duration]
+disabled = true
+
+[package]
+disabled = true

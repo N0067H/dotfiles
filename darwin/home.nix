@@ -169,7 +169,7 @@ in
 
   # Shared with NixOS. kitty.conf includes kitty/macos.conf on macOS.
   xdg.configFile = {
-    "starship.toml".source = link "starship/starship.toml";
+    "starship.toml".source = link "starship/macos.toml";
     "kitty".source = link "kitty";
     "helix/config.toml".source = link "helix/config.toml";
     "helix/themes/ayu_mirage_bright.toml".source = link "helix/themes/ayu_mirage_bright.toml";
