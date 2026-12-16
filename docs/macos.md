@@ -39,6 +39,19 @@ cd ~/dev/dotfiles
 sudo nix run nix-darwin -- switch --flake .#Seungyeopui-Macmini
 ```
 
+The switch also clones `N0067H/skills` into `~/dev/skills` and links the skills,
+`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.claude/settings.json`, and
+Firefox `user.js` (open Firefox once first so a profile exists).
+
+Not stored here, do these by hand once:
+
+- Sign in: `gh auth login`, `tailscale up`, WARP, Claude Code, Codex.
+- `sudo tailscale set --accept-dns=false` (WARP keeps DNS).
+- Lock the screen immediately: `sysadminctl -screenLock immediate -password -`.
+- `createdb -U postgres mydatabase`.
+- Company DNS (`/etc/resolver/*`) and WARP split-tunnel IPs: keep them out of this public repo.
+- Karabiner-Elements and BetterDisplay need their macOS permissions granted.
+
 ### Everyday commands
 
 | Alias | Command |

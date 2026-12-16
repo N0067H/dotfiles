@@ -9,6 +9,7 @@
 let
   dotfiles = "${config.home.homeDirectory}/dev/dotfiles";
   # Link straight to the checkout, like setup.sh does on NixOS: edits apply without a rebuild.
+  skills = "${config.home.homeDirectory}/dev/skills";
   link = path: config.lib.file.mkOutOfStoreSymlink "${dotfiles}/${path}";
 
   fenix = inputs.fenix.packages.${pkgs.stdenv.hostPlatform.system};
@@ -81,7 +82,6 @@ in
     # Terminal / editor / CLI
     kitty
     helix
-    gh
     glow
     just
 
@@ -175,6 +175,41 @@ in
     "helix/themes/ayu_mirage_bright.toml".source = link "helix/themes/ayu_mirage_bright.toml";
     "helix/languages.toml".source = toml.generate "languages.toml" helixLanguages;
     "karabiner".source = link "karabiner";
+  };
+
+  home.file = {
+    ".claude/settings.json".source = link "claude/settings.json";
+    ".claude/CLAUDE.md".source = config.lib.file.mkOutOfStoreSymlink "${skills}/CLAUDE.md";
+    ".codex/AGENTS.md".source = config.lib.file.mkOutOfStoreSymlink "${skills}/AGENTS.md";
+  };
+
+  programs.git = {
+    enable = true;
+    settings.user = {
+      name = "Seungyeop Ryu";
+      email = "n006h3417h@gmail.com";
+    };
+  };
+
+  programs.gh = {
+    enable = true;
+    gitCredentialHelper.enable = true;
+  };
+
+  home.activation = {
+    linkSkills = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      if [ ! -d ${skills} ]; then
+        run ${pkgs.git}/bin/git clone https://github.com/N0067H/skills.git ${skills}
+      fi
+      run ${pkgs.bash}/bin/bash ${skills}/install.sh --claude
+      run ${pkgs.bash}/bin/bash ${skills}/install.sh --codex
+    '';
+
+    firefoxUserJs = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      for profile in "$HOME/Library/Application Support/Firefox/Profiles"/*/; do
+        [ -d "$profile" ] && run ln -sf ${dotfiles}/firefox/user.js "$profile/user.js"
+      done
+    '';
   };
 
   assertions = [
