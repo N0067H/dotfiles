@@ -13,6 +13,19 @@ nix-darwin and home-manager. Its inputs (`nixpkgs-darwin`, `nix-darwin`,
 CLI tools come from Nix; Homebrew is only for GUI apps that Nix cannot install
 properly (system extensions, drivers).
 
+### WARP and Tailscale DNS
+
+`darwin/modules/dns.nix` turns off Tailscale DNS (`accept-dns=false`) so WARP
+keeps the system resolver, and writes `/etc/resolver/<domain>` for each line of
+the gitignored `config/split-dns`, so tailnet and company domains resolve with
+WARP on or off. WARP already excludes `100.64.0.0/10` and the private ranges
+from its tunnel. Removing a line does not delete its resolver file.
+
+The Tailscale control server doubles as the DERP relay, and tailscaled cannot
+reach it through WARP. Each host in the gitignored `config/warp-exclude-hosts`
+is added to WARP's split-tunnel excludes. Direct peer connections stay blocked
+by WARP, so tailnet traffic goes through DERP while WARP is on.
+
 ### Containers, Kubernetes, PostgreSQL
 
 macOS cannot run the Docker daemon directly, so `colima` starts a small Linux
@@ -46,10 +59,9 @@ Firefox `user.js` (open Firefox once first so a profile exists).
 Not stored here, do these by hand once:
 
 - Sign in: `gh auth login`, `tailscale up`, WARP, Claude Code, Codex.
-- `sudo tailscale set --accept-dns=false` (WARP keeps DNS).
+- Copy `config/split-dns.example` to `config/split-dns` and `config/warp-exclude-hosts.example` to `config/warp-exclude-hosts`, fill in the company values, then `nrs`.
 - Lock the screen immediately: `sysadminctl -screenLock immediate -password -`.
 - `createdb -U postgres mydatabase`.
-- Company DNS (`/etc/resolver/*`) and WARP split-tunnel IPs: keep them out of this public repo.
 - Karabiner-Elements and BetterDisplay need their macOS permissions granted.
 
 ### Everyday commands

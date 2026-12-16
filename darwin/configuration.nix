@@ -4,6 +4,7 @@
   imports = [
     ./modules/defaults.nix
     ./modules/power.nix
+    ./modules/dns.nix
   ];
 
   environment.systemPackages = [ pkgs.vim ];

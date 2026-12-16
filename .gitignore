@@ -10,6 +10,8 @@ secrets/
 .env
 .env.*
 config/local.env
+config/split-dns
+config/warp-exclude-hosts
 
 # macOS
 karabiner/automatic_backups/
