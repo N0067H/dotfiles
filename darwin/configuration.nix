@@ -1,4 +1,4 @@
-{ pkgs, self, ... }:
+{ config, pkgs, self, ... }:
 
 {
   imports = [
@@ -7,6 +7,7 @@
   ];
 
   environment.systemPackages = [ pkgs.vim ];
+  environment.systemPath = [ "${config.homebrew.prefix}/bin" ];
 
   nix.settings = {
     experimental-features = "nix-command flakes";
