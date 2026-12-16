@@ -197,6 +197,10 @@ in
   };
 
   home.activation = {
+    screenshotsDir = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      run mkdir -p "$HOME/Pictures/Screenshots"
+    '';
+
     linkSkills = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       if [ ! -d ${skills} ]; then
         run ${pkgs.git}/bin/git clone https://github.com/N0067H/skills.git ${skills}
