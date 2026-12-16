@@ -151,8 +151,8 @@ in
     syntaxHighlighting.enable = true;
     shellAliases = {
       # macOS counterparts of the NixOS nrs / nrt aliases
-      nrs = "sudo darwin-rebuild switch --flake ${dotfiles}";
-      nrt = "darwin-rebuild build --flake ${dotfiles}";
+      nrs = "sudo /run/current-system/sw/bin/darwin-rebuild switch --flake ${dotfiles}";
+      nrt = "/run/current-system/sw/bin/darwin-rebuild build --flake ${dotfiles}";
       dots = "cd ${dotfiles}";
 
       # Kubernetes (same as zsh/.zshrc)
