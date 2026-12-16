@@ -210,6 +210,14 @@ in
         [ -d "$profile" ] && run ln -sf ${dotfiles}/firefox/user.js "$profile/user.js"
       done
     '';
+
+    wallpaper = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      store="$HOME/Library/Application Support/com.apple.wallpaper/Store/Index.plist"
+      if ! /usr/bin/plutil -convert xml1 -o - "$store" | /usr/bin/cmp -s - ${./wallpaper.plist}; then
+        run /usr/bin/plutil -convert binary1 -o "$store" ${./wallpaper.plist}
+        run /usr/bin/killall WallpaperAgent || true
+      fi
+    '';
   };
 
   assertions = [

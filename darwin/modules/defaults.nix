@@ -6,6 +6,7 @@
       autohide = true;
       autohide-delay = 0.0;
       autohide-time-modifier = 0.15;
+      show-recents = false;
     };
 
     NSGlobalDomain = {
@@ -31,6 +32,7 @@
       # 기타 / 메뉴바
       "com.apple.sound.beep.feedback" = 0;
       AppleICUForce24HourTime = true;
+      AppleInterfaceStyle = "Dark";
     };
 
     CustomUserPreferences = {
@@ -38,6 +40,8 @@
         WebKitDeveloperExtras = true;
         AppleAccentColor = -1;
         AppleHighlightColor = "0.847059 0.847059 0.862745 Graphite";
+        AppleIconAppearanceTheme = "ClearLight";
+        NSGlassTintAmount = 0.0;
       };
       "com.apple.AdLib".allowApplePersonalizedAdvertising = false;
       "com.apple.ImageCapture".disableHotPlug = true;
