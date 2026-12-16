@@ -71,6 +71,7 @@
       "linear"
       "claude"
       "codex-app"
+      "gureumkim"
     ];
     masApps = {
       KakaoTalk = 869223134;
