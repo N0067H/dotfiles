@@ -61,6 +61,15 @@
       "ungoogled-chromium"
       "spotify"
       "raycast"
+      "firefox"
+      "discord"
+      "linear"
+      "claude"
+      "codex-app"
     ];
+    masApps = {
+      KakaoTalk = 869223134;
+      Slack = 803453959;
+    };
   };
 }
