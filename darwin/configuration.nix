@@ -46,7 +46,10 @@
   };
 
   # Installed into /Library/Fonts/Nix Fonts
-  fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
+  fonts.packages = [
+    pkgs.nerd-fonts.jetbrains-mono
+    pkgs.d2coding
+  ];
 
   # Karabiner-Elements comes from Homebrew; its settings are linked by darwin/home.nix.
   # cleanup = "none" leaves brew packages that are not listed here alone.
