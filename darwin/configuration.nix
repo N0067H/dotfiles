@@ -68,6 +68,7 @@
       "raycast"
       "firefox"
       "discord"
+      "element"
       "linear"
       "claude"
       "codex-app"
