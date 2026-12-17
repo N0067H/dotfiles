@@ -44,6 +44,7 @@
         NSGlassTintAmount = 0.0;
       };
       "com.apple.AdLib".allowApplePersonalizedAdvertising = false;
+      "com.apple.HIToolbox".AppleGlobalTextInputProperties.TextInputGlobalPropertyPerContextInput = true;
       "com.apple.ImageCapture".disableHotPlug = true;
     };
 
