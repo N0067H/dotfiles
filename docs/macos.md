@@ -40,9 +40,11 @@ so create the database once: `createdb -U postgres mydatabase`.
 
 App settings are linked straight to this checkout with `mkOutOfStoreSymlink`,
 like `setup.sh` does on NixOS, so edits to `kitty/`, `helix/`, `starship/`, and
-`karabiner/` apply without a rebuild. The helix `languages.toml` is the
-exception: it is generated from the shared file plus the macOS `lldb-dap`
-debugger (`xcrun lldb-dap`), so rebuild after changing it.
+`karabiner/` apply without a rebuild. The helix `languages.toml` and
+`config.toml` are the exceptions: `languages.toml` is generated from the shared
+file plus the macOS `lldb-dap` debugger (`xcrun lldb-dap`), and `config.toml`
+from the shared file with the `graphite` theme, which matches `kitty/macos.conf`.
+Rebuild after changing either.
 
 ### First setup on a new Mac
 

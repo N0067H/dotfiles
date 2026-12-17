@@ -55,6 +55,9 @@ let
       language: if language.name == "rust" then language // { debugger = macDebugger; } else language
     ) sharedLanguages.language;
   };
+  helixConfig = builtins.fromTOML (builtins.readFile ../helix/config.toml) // {
+    theme = "graphite";
+  };
 in
 {
   home.stateVersion = "25.11";
@@ -171,8 +174,8 @@ in
   xdg.configFile = {
     "starship.toml".source = link "starship/macos.toml";
     "kitty".source = link "kitty";
-    "helix/config.toml".source = link "helix/config.toml";
-    "helix/themes/ayu_mirage_bright.toml".source = link "helix/themes/ayu_mirage_bright.toml";
+    "helix/config.toml".source = toml.generate "config.toml" helixConfig;
+    "helix/themes/graphite.toml".source = link "helix/themes/graphite.toml";
     "helix/languages.toml".source = toml.generate "languages.toml" helixLanguages;
     "karabiner".source = link "karabiner";
     "linearmouse".source = link "linearmouse";
