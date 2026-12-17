@@ -175,6 +175,7 @@ in
     "helix/themes/ayu_mirage_bright.toml".source = link "helix/themes/ayu_mirage_bright.toml";
     "helix/languages.toml".source = toml.generate "languages.toml" helixLanguages;
     "karabiner".source = link "karabiner";
+    "linearmouse".source = link "linearmouse";
   };
 
   home.file = {

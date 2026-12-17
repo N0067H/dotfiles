@@ -60,6 +60,7 @@
       "karabiner-elements"
       # HiDPI scaling for the non-Retina 27" QHD monitors (e.g. 2048x1152 HiDPI)
       "betterdisplay"
+      "linearmouse"
       # Needs its own system extension and daemon, so the official app over nixpkgs; ships warp-cli
       "cloudflare-warp"
       # nixpkgs builds Chromium for Linux only; the "chromium" cask is disabled (Gatekeeper). Crawlers need unpacked extensions.
