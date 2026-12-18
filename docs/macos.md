@@ -8,7 +8,7 @@ nix-darwin and home-manager. Its inputs (`nixpkgs-darwin`, `nix-darwin`,
 | --- | --- |
 | `darwin/configuration.nix` | System packages, fonts, Tailscale daemon, PostgreSQL 16, Homebrew casks (GUI only: Karabiner-Elements, BetterDisplay, Cloudflare WARP) |
 | `darwin/modules/defaults.nix` | macOS preferences: key repeat, text correction, save panels, menu bar clock, screenshots |
-| `darwin/home.nix` | User packages (rustup, Claude Code and Codex via llm-agents, kitty, helix, gh, Docker/colima, Kubernetes and infra CLIs), colima login agent, zsh, starship, config links |
+| `darwin/home.nix` | User packages (rustup; the switch installs the stable toolchain, `rust-analyzer`, and `rust-src`, Claude Code and Codex via llm-agents, kitty, helix, gh, Docker/colima, Kubernetes and infra CLIs), colima login agent, zsh, starship, config links |
 
 CLI tools come from Nix; Homebrew is only for GUI apps that Nix cannot install
 properly (system extensions, drivers).
@@ -60,7 +60,6 @@ Firefox `user.js` (open Firefox once first so a profile exists).
 
 Not stored here, do these by hand once:
 
-- Install the Rust toolchain: `rustup default stable`, then `rustup component add rust-analyzer`.
 - Sign in: `gh auth login`, `tailscale up`, WARP, Claude Code, Codex.
 - Copy `config/split-dns.example` to `config/split-dns` and `config/warp-exclude-hosts.example` to `config/warp-exclude-hosts`, fill in the company values, then `nrs`.
 - Lock the screen immediately: `sysadminctl -screenLock immediate -password -`.

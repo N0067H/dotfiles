@@ -225,6 +225,13 @@ in
       fi
     '';
 
+    rustupComponents = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      if ! ${pkgs.rustup}/bin/rustup default >/dev/null 2>&1; then
+        run ${pkgs.rustup}/bin/rustup default stable
+      fi
+      run ${pkgs.rustup}/bin/rustup component add rust-analyzer rust-src
+    '';
+
     inputSourceHotKey = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       run /usr/bin/defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 60 \
         '<dict><key>enabled</key><true/><key>value</key><dict><key>parameters</key><array><integer>65535</integer><integer>79</integer><integer>8388608</integer></array><key>type</key><string>standard</string></dict></dict>'
