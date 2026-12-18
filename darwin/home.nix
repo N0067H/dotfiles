@@ -182,7 +182,7 @@ in
   };
 
   home.file = {
-    ".claude/settings.json".source = link "claude/settings.json";
+    ".claude/settings.json".source = config.lib.file.mkOutOfStoreSymlink "${skills}/settings.json";
     ".claude/CLAUDE.md".source = config.lib.file.mkOutOfStoreSymlink "${skills}/CLAUDE.md";
     ".codex/AGENTS.md".source = config.lib.file.mkOutOfStoreSymlink "${skills}/AGENTS.md";
   };
