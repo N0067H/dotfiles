@@ -12,7 +12,6 @@ let
   skills = "${config.home.homeDirectory}/dev/skills";
   link = path: config.lib.file.mkOutOfStoreSymlink "${dotfiles}/${path}";
 
-  fenix = inputs.fenix.packages.${pkgs.stdenv.hostPlatform.system};
   llmAgents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
 
   # helix has no per-OS config: add the macOS debugger to the shared languages.toml.
@@ -64,7 +63,7 @@ in
 
   home.packages = with pkgs; [
     # Rust
-    fenix.stable.completeToolchain
+    rustup
     cargo-edit
     cargo-watch
     cargo-expand

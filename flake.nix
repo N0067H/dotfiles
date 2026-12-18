@@ -27,10 +27,6 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs-darwin";
     };
-    fenix = {
-      url = "github:nix-community/fenix";
-      inputs.nixpkgs.follows = "nixpkgs-darwin";
-    };
   };
 
   outputs = inputs@{ self, nixpkgs, bootvine, llm-agents, claude-desktop, codex-desktop, driftwm, noctalia, nix-darwin, home-manager, ... }:
