@@ -377,7 +377,7 @@
                         ]
                     },
                     {
-                        "description": "HHKB: 오른쪽 Alt = 한/영 전환 (Ctrl+Space)",
+                        "description": "HHKB: 오른쪽 Alt = 한/영 전환 (F18)",
                         "manipulators": [
                             {
                                 "conditions": [
@@ -396,10 +396,7 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "spacebar",
-                                        "modifiers": [
-                                            "left_control"
-                                        ]
+                                        "key_code": "f18"
                                     }
                                 ],
                                 "type": "basic"
