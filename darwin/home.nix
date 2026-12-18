@@ -182,7 +182,6 @@ in
   };
 
   home.file = {
-    ".claude/settings.json".source = config.lib.file.mkOutOfStoreSymlink "${skills}/settings.json";
     ".claude/CLAUDE.md".source = config.lib.file.mkOutOfStoreSymlink "${skills}/CLAUDE.md";
     ".codex/AGENTS.md".source = config.lib.file.mkOutOfStoreSymlink "${skills}/AGENTS.md";
   };
@@ -205,7 +204,7 @@ in
       run mkdir -p "$HOME/Pictures/Screenshots"
     '';
 
-    linkSkills = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    linkSkills = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
       if [ ! -d ${skills} ]; then
         run ${pkgs.git}/bin/git clone https://github.com/N0067H/skills.git ${skills}
       fi
