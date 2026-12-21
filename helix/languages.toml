@@ -2,6 +2,9 @@
 [language-server.rust-analyzer.config.check]
 command = "clippy"
 
+[language-server.rust-analyzer.config.files]
+watcher = "server"
+
 [[language]]
 name = "rust"
 auto-format = true
