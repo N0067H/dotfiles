@@ -73,6 +73,7 @@
       "linear"
       "claude"
       "codex-app"
+      "chatgpt"
     ];
     masApps = {
       KakaoTalk = 869223134;
