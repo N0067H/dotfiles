@@ -32,6 +32,7 @@
 
   # tailscaled as a launchd daemon; log in with `sudo tailscale up`
   services.tailscale.enable = true;
+  launchd.daemons.tailscaled.serviceConfig.KeepAlive = true;
 
   # Same as nixos/modules/services.nix. Runs as a user launchd agent, so the data
   # lives in the home folder. nix-darwin has no ensureDatabases: create it once with
