@@ -151,6 +151,20 @@ in
     };
   };
 
+  launchd.agents.discord = {
+    enable = true;
+    config = {
+      ProgramArguments = [
+        "/usr/bin/open"
+        "-a"
+        "Discord"
+        "--args"
+        "--disable-gpu"
+      ];
+      RunAtLoad = true;
+    };
+  };
+
   home.sessionVariables = {
     EDITOR = "hx";
     RUSTC_WRAPPER = "${pkgs.sccache}/bin/sccache";
@@ -173,6 +187,7 @@ in
       nrs = "sudo /run/current-system/sw/bin/darwin-rebuild switch --flake ${dotfiles}";
       nrt = "/run/current-system/sw/bin/darwin-rebuild build --flake ${dotfiles}";
       dots = "cd ${dotfiles}";
+      discord = "/usr/bin/open -a Discord --args --disable-gpu";
 
       # Kubernetes (same as zsh/.zshrc)
       k = "kubectl";
