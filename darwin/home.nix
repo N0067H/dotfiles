@@ -157,6 +157,12 @@ in
     SCCACHE_CACHE_SIZE = "10G";
   };
 
+  programs.tmux = {
+    enable = true;
+    historyLimit = 10000;
+    mouse = true;
+  };
+
   programs.zsh = {
     enable = true;
     # Same as nixos/modules/shell.nix
