@@ -73,6 +73,7 @@ in
 
     # Utils
     cmake
+    procps
     
     # Coding agents (same source as NixOS: llm-agents.nix)
     llmAgents.claude-code
