@@ -73,6 +73,7 @@ in
 
     # Utils
     cmake
+    sccache
     procps
     
     # Coding agents (same source as NixOS: llm-agents.nix)
@@ -145,7 +146,11 @@ in
     };
   };
 
-  home.sessionVariables.EDITOR = "hx";
+  home.sessionVariables = {
+    EDITOR = "hx";
+    RUSTC_WRAPPER = "${pkgs.sccache}/bin/sccache";
+    SCCACHE_CACHE_SIZE = "10G";
+  };
 
   programs.zsh = {
     enable = true;
