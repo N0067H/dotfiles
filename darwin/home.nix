@@ -73,7 +73,12 @@ in
 
     # Utils
     cmake
+    ninja
     sccache
+    mosh
+    ripgrep
+    fd
+    btop
     procps
     
     # Coding agents (same source as NixOS: llm-agents.nix)
