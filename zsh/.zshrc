@@ -40,6 +40,12 @@ alias gl='git log --oneline --graph --decorate'
 alias nrs='sudo nixos-rebuild switch --flake ~/dev/dotfiles#nixos'
 alias nrt='sudo nixos-rebuild test --flake ~/dev/dotfiles#nixos'
 
+if [[ -n $NIX_LD_LIBRARY_PATH ]]; then
+    uv() {
+        LD_LIBRARY_PATH="$NIX_LD_LIBRARY_PATH${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" command uv "$@"
+    }
+fi
+
 # dotfiles
 alias dots='cd ~/dev/dotfiles'
 
