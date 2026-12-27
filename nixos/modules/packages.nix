@@ -4,6 +4,10 @@
   nixpkgs.config.allowUnfree = true;
 
   programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = with pkgs; [
+    stdenv.cc.cc.lib
+    zlib
+  ];
 
   environment.variables.PKG_CONFIG_PATH = "${pkgs.openssl.dev}/lib/pkgconfig";
 
@@ -12,6 +16,7 @@
     nodejs
     python3
     python3Packages.pip
+    uv
     ruff
     ty
     pipx
