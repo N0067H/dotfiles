@@ -8,3 +8,8 @@ watcher = "server"
 [[language]]
 name = "rust"
 auto-format = true
+
+[[language]]
+name = "python"
+auto-format = true
+formatter = { command = "bash", args = ["-o", "pipefail", "-c", "ruff check --select I --fix-only - | ruff format -"] }
