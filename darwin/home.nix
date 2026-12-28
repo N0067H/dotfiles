@@ -87,6 +87,7 @@ in
 
     # Agent skills scripts need Python 3.11+ (macOS ships 3.9)
     python3
+    uv
 
     # Terminal / editor / CLI
     kitty
