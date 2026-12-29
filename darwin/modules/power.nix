@@ -11,6 +11,12 @@
     restartAfterPowerFailure = true;
   };
 
+  launchd.user.agents.caffeinate.serviceConfig = {
+    ProgramArguments = [ "/usr/bin/caffeinate" "-d" ];
+    RunAtLoad = true;
+    KeepAlive = true;
+  };
+
   # The screen saver would otherwise cover (and then blank) an idle or locked screen.
   # idleTime is a per-host preference, which system.defaults cannot write.
   system.activationScripts.postActivation.text = ''
