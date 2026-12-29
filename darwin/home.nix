@@ -52,7 +52,13 @@ let
   helixLanguages = sharedLanguages // {
     language = map (
       language: if language.name == "rust" then language // { debugger = macDebugger; } else language
-    ) sharedLanguages.language;
+    ) sharedLanguages.language
+    ++ [
+      {
+        name = "zig";
+        debugger = macDebugger;
+      }
+    ];
   };
   helixConfig = builtins.fromTOML (builtins.readFile ../helix/config.toml) // {
     theme = "graphite";
@@ -70,6 +76,10 @@ in
     cargo-audit
     cargo-deny
     cargo-outdated
+
+    # Zig
+    zig
+    zls
 
     # Utils
     cmake
