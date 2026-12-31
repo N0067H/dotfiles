@@ -29,7 +29,7 @@
     };
   };
 
-  outputs = inputs@{ self, nixpkgs, bootvine, llm-agents, claude-desktop, codex-desktop, driftwm, noctalia, nix-darwin, home-manager, ... }:
+  outputs = inputs@{ self, nixpkgs, nixpkgs-darwin, bootvine, llm-agents, claude-desktop, codex-desktop, driftwm, noctalia, nix-darwin, home-manager, ... }:
     let
       system = "x86_64-linux";
     in {
@@ -74,6 +74,8 @@
               codex-desktop.packages.${system}.default
               llm-agents.packages.${system}.default
               llm-agents.packages.${system}.dsh
+              nixpkgs-darwin.legacyPackages.${system}.zig
+              nixpkgs-darwin.legacyPackages.${system}.zls
             ];
           })
         ];
